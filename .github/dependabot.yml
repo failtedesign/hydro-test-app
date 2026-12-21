@@ -1,0 +1,39 @@
+# Every option: https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+version: 2
+updates:
+  # Each test app has its own folder under apps/. Add an entry for each new
+  # platform's package manager (such as gradle or pub) when its app arrives.
+  - package-ecosystem: "npm"
+    directories: ["/apps/*"]
+    ignore:
+      # The design system's packages are private, so Dependabot can't see
+      # them. Update them by hand.
+      - dependency-name: "@failtedesign/*"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "10:30"
+      timezone: "America/New_York"
+    groups:
+      safe-updates:
+        patterns:
+          - "*"
+    open-pull-requests-limit: 1
+    labels:
+      - "dependencies"
+
+  # The actions in .github/workflows.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "10:30"
+      timezone: "America/New_York"
+    groups:
+      actions:
+        patterns:
+          - "*"
+    open-pull-requests-limit: 1
+    labels:
+      - "dependencies"
