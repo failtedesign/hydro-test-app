@@ -6,3 +6,4 @@ Each platform's app is in its own folder under `apps`:
 | Folder       | What it uses                                     |
 | ------------ | ------------------------------------------------ |
 | `apps/react` | `@failtedesign/react`: every component and icons |
+| `apps/vue`   | `@failtedesign/vue`: every component and icons   |
