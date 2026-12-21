@@ -6,6 +6,9 @@ updates:
   - package-ecosystem: "npm"
     directories: ["/apps/*"]
     ignore:
+      # Major versions can break things, so they're updated by hand.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
       # The design system's packages are private, so Dependabot can't see
       # them. Update them by hand.
       - dependency-name: "@failtedesign/*"
