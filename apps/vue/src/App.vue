@@ -17,18 +17,21 @@
 
     <form class="form" @submit.prevent="booked = true">
       <DsTextHeading level="h2" size="h4" text="Your trip" />
-      <DsInput v-model="name" label="Full name" required />
+      <DsInput v-model="name" label="Full name" required autocomplete="off" />
+      <!-- A test app never asks for a sign-in, and never lets the browser
+           fill one in: no password fields, and autofill is off. -->
       <DsInput
         v-model="email"
         type="email"
-        label="Email"
+        label="Email for your tickets"
         help-text="We send your tickets here."
+        autocomplete="off"
       />
       <DsInput
         v-model="code"
-        type="password"
         label="Railcard code"
         size="small"
+        autocomplete="off"
         :error="code && code.length < 6 ? 'Use 6 characters or more.' : undefined"
       />
       <DsSelect
