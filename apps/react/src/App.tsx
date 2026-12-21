@@ -1,6 +1,9 @@
 import {
   DsButton,
+  DsCheckbox,
+  DsInput,
   DsLink,
+  DsSelect,
   DsTextBody,
   DsTextHeading,
 } from "@failtedesign/react";
@@ -15,6 +18,60 @@ import { useState } from "react";
 
 // A timetable page that uses every component, most of their props, and some
 // icons, so Hydrometer has something real to scan.
+const travelers = [1, 2, 3, 4].map((value) => ({
+  value,
+  label: String(value),
+}));
+
+// A booking form. It never asks for a password, and every field turns autofill
+// off, so the browser never fills in a saved sign-in or personal details.
+function Booking() {
+  const [count, setCount] = useState<string | number | null>(null);
+  const [sent, setSent] = useState("");
+
+  return (
+    <form
+      style={{ display: "grid", gap: 16 }}
+      onSubmit={(event) => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        setSent(`${data.get("name")}, ${count ?? "no"} travelers`);
+      }}
+    >
+      <DsTextHeading level="h2" size="h4" text="Book seats" />
+      <DsInput
+        label="Full name"
+        name="name"
+        autoComplete="off"
+        required
+        helpText="As it's written on your railcard."
+      />
+      <DsInput
+        label="Railcard number"
+        name="railcard"
+        autoComplete="off"
+        maxLength={12}
+        defaultValue="RC-"
+      />
+      <DsSelect
+        label="Travelers"
+        name="travelers"
+        options={travelers}
+        placeholder="Select number of travelers"
+        value={count}
+        onValueChange={setCount}
+        required
+      />
+      <DsCheckbox label="Send me updates about my trip" name="updates" />
+      <div style={{ display: "flex", gap: 8 }}>
+        <DsButton label="Book" type="submit" />
+        <DsButton label="Start again" hierarchy="secondary" type="reset" />
+      </div>
+      <DsTextBody treatment="helper" element="span" text={sent} />
+    </form>
+  );
+}
+
 export function App() {
   const [saving, setSaving] = useState(false);
 
@@ -60,6 +117,7 @@ export function App() {
         <DsButton label="Close" leadingIcon={<CloseIcon />} hideLabel />
       </div>
       <DsButton label="Continue" size="large" fullWidth />
+      <Booking />
     </main>
   );
 }
