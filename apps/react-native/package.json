@@ -1,0 +1,25 @@
+{
+  "name": "hydro-test-app-react-native",
+  "private": true,
+  "description": "An Expo app that uses every component in @failtedesign/react-native, for Hydrometer to scan.",
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "ios": "expo start --ios",
+    "android": "expo start --android",
+    "check": "tsc"
+  },
+  "dependencies": {
+    "@expo-google-fonts/outfit": "^0.4.3",
+    "@failtedesign/react-native": "^0.1.0",
+    "expo": "~58.1.5",
+    "expo-font": "~58.0.12",
+    "react": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-svg": "15.16.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.3.4",
+    "typescript": "~6.0.3"
+  }
+}
