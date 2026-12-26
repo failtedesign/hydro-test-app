@@ -1,0 +1,8 @@
+{
+  "expo": {
+    "name": "Hydro test app",
+    "slug": "hydro-test-app-react-native",
+    "platforms": ["ios", "android"],
+    "userInterfaceStyle": "automatic"
+  }
+}

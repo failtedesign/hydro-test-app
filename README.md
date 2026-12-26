@@ -8,3 +8,4 @@ Each platform's app is in its own folder under `apps`:
 | `apps/react`   | `@failtedesign/react`: every component and icons   |
 | `apps/vue`     | `@failtedesign/vue`: every component and icons     |
 | `apps/angular` | `@failtedesign/angular`: every component and icons |
+| `apps/react-native` | `@failtedesign/react-native`: every component and icons, in Expo |
