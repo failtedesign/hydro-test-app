@@ -1,0 +1,27 @@
+{
+  "name": "hydro-test-app-angular",
+  "private": true,
+  "description": "An Angular app that uses every component in @failtedesign/angular, for Hydrometer to scan.",
+  "type": "module",
+  "scripts": {
+    "start": "ng serve",
+    "build": "ng build"
+  },
+  "dependencies": {
+    "@angular/common": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/forms": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
+    "@angular/router": "^22.3.4",
+    "@failtedesign/angular": "^0.2.0",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler": "^22.3.4",
+    "@angular/compiler-cli": "^22.3.4",
+    "typescript": "~6.0.3"
+  }
+}
