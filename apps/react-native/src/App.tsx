@@ -18,6 +18,8 @@ import { useFonts } from "expo-font";
 import { useState } from "react";
 import { Alert, ScrollView, View } from "react-native";
 
+import { TripForm } from "./TripForm";
+
 // A timetable screen that uses every component, most of their props, and some
 // icons, so Hydrometer has something real to scan.
 function Timetable() {
@@ -26,6 +28,7 @@ function Timetable() {
 
   return (
     <ScrollView
+      keyboardShouldPersistTaps="handled"
       style={{ backgroundColor: tokens.surfacePage }}
       contentContainerStyle={{ gap: tokens.spacerMd, padding: tokens.spacerLg }}
     >
@@ -38,8 +41,8 @@ function Timetable() {
 
       <DsTextHeading level="h2" size="h4" text="Plan your trip" />
       <DsTextBody>
-        <DsLink href="/timetable" text="See the timetable" /> before you
-        travel, or <DsLink href="https://example.com/help" text="get help" />.
+        <DsLink href="/timetable" text="See the timetable" /> before you travel,
+        or <DsLink href="https://example.com/help" text="get help" />.
       </DsTextBody>
       <DsLink
         href="/tickets?day=today"
@@ -70,6 +73,8 @@ function Timetable() {
         <DsButton label="Close" leadingIcon={<CloseIcon />} hideLabel />
       </View>
       <DsButton label="Continue" size="large" fullWidth />
+
+      <TripForm />
     </ScrollView>
   );
 }
